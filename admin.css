@@ -1,0 +1,670 @@
+/* Reset simples */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* MENU LATERAL */
+.sidebar {
+  width: 250px;
+  background: #523f08;
+  color: #fff;
+  padding: 20px;
+}
+
+.logo-area {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo-area img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.logo-area h2 {
+  font-size: 22px;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  margin: 15px 0;
+}
+
+/* Botões do menu (padronizado) */
+.sidebar .tab-btn,
+.sidebar ul li button {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: #fff !important;
+  font-size: 16px;
+  text-align: left;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  text-decoration: none !important;
+}
+
+.sidebar .tab-btn:hover,
+.sidebar .tab-btn.active,
+.sidebar ul li button:hover,
+.sidebar ul li button.active {
+  background: #a37a00;
+  color: #fff !important;
+}
+
+.sidebar .tab-btn:visited {
+  color: #fff !important;
+}
+
+/* CONTEÚDO */
+.content {
+  flex: 1;
+  padding: 30px;
+}
+
+/* Apenas a aba ativa aparece */
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+
+/* ===== BOTÕES PADRÃO DO SISTEMA ===== */
+.btn,
+.btn-acao {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.3s;
+  text-decoration: none;
+  text-transform: none;
+}
+
+/* POSITIVOS: aceitar, pago, finalizar, salvar */
+.btn-verde,
+.btn-pago {
+  background-color: #2f7a2f !important;
+  color: #fff !important;
+}
+.btn-verde:hover,
+.btn-pago:hover {
+  background-color: #256325 !important;
+}
+
+/* PERIGOSOS: excluir (GLOBAL) */
+.btn-vermelho,
+.btn-excluir {
+  background-color: #8b1e1e !important;
+  color: #fff !important;
+}
+.btn-vermelho:hover,
+.btn-excluir:hover {
+  background-color: #6f1717 !important;
+}
+
+/* botão neutro */
+.btn-cinza {
+  background: #999;
+  color: #fff;
+}
+.btn-cinza:hover {
+  background: #7f7f7f;
+}
+
+/* botão adicionar (você queria verde e maior) */
+.btn-adicionar {
+  background-color: #2f7a2f !important;
+  color: #fff !important;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-adicionar:hover {
+  background-color: #256325 !important;
+}
+
+/* ===== Tabela de colaboradores ===== */
+#colaboradores-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+#colaboradores-table th,
+#colaboradores-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+#colaboradores-table th {
+  background-color: #a37a00;
+  color: #fff;
+}
+
+#colaboradores-table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Botões dentro da tabela: padrão neutro */
+#colaboradores-table button {
+  background-color: #523f08;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Hover neutro (não pode mexer em verde/vermelho) */
+#colaboradores-table button:hover {
+  background-color: #a37a00;
+}
+
+/* ===== BLINDAGEM DEFINITIVA: EXCLUIR SEMPRE VERMELHO ===== */
+/* (isso vence QUALQUER regra anterior por estar no final e com !important) */
+#colaboradores-table button.btn-vermelho,
+#colaboradores-table button.btn-excluir,
+#colaboradores-table .btn.btn-vermelho,
+#colaboradores-table .btn.btn-excluir {
+  background-color: #8b1e1e !important;
+  color: #fff !important;
+}
+
+#colaboradores-table button.btn-vermelho:hover,
+#colaboradores-table button.btn-excluir:hover,
+#colaboradores-table .btn.btn-vermelho:hover,
+#colaboradores-table .btn.btn-excluir:hover {
+  background-color: #6f1717 !important;
+}
+
+/* BLINDAGEM: ações verdes na tabela */
+#colaboradores-table button.btn-verde,
+#colaboradores-table .btn.btn-verde {
+  background-color: #2f7a2f !important;
+  color: #fff !important;
+}
+
+#colaboradores-table button.btn-verde:hover,
+#colaboradores-table .btn.btn-verde:hover {
+  background-color: #256325 !important;
+}
+
+/* ===== FORM ADICIONAR COLABORADOR ===== */
+#adicionar-colaborador {
+  width: 100%;
+}
+
+#adicionar-colaborador .form-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px;
+}
+
+#adicionar-colaborador form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+#adicionar-colaborador input {
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+#adicionar-colaborador input[name="endereco"],
+#adicionar-colaborador input[name="senha"] {
+  grid-column: span 3;
+}
+
+#adicionar-colaborador h2 {
+  grid-column: span 3;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Botão do form (salvar = verde) */
+#adicionar-colaborador button {
+  border: none;
+  border-radius: 8px;
+  padding: 15px;
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: #2f7a2f;
+  color: #fff;
+  transition: 0.3s;
+}
+
+#adicionar-colaborador button:hover {
+  background-color: #256325;
+}
+
+/* ===== STATUS / CONTAS ===== */
+tr.vencida {
+  background: #ffd6d6;
+}
+tr.vencendo {
+  background: #fff0c2;
+}
+tr.paga {
+  background: #d6ffd6;
+}
+
+.vencida {
+  background-color: #cf7575 !important;
+  color: #fff;
+  font-weight: bold;
+}
+
+.vencendo {
+  background-color: #fff3cd !important;
+  color: #755a08;
+  font-weight: bold;
+}
+
+.paga {
+  background-color: #d4edda !important;
+  color: #28833d;
+  font-weight: bold;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.status-pendente {
+  background: #fff3cd;
+  color: #856404;
+}
+
+/* Busca */
+.busca-cliente {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.busca-cliente input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 250px;
+}
+
+.busca-cliente button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===== ORÇAMENTOS ===== */
+.orcamento-card,
+.orcamento-linha,
+.orcamento-lista {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.orcamento-card {
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  border-left: 5px solid #a37a00;
+}
+
+.orcamento-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.orcamento-header h3 {
+  font-size: 20px;
+  color: #333;
+}
+
+.orcamento-header span {
+  font-weight: bold;
+  color: #a37a00;
+}
+
+.orcamento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+  margin-bottom: 15px;
+}
+
+.orcamento-item {
+  font-size: 14px;
+}
+
+.orcamento-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #555;
+}
+
+.orcamento-textarea {
+  grid-column: 1 / -1;
+  background: #f7f7f7;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.orcamento-grid a {
+  color: #a37a00;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.orcamento-grid a:hover {
+  text-decoration: underline;
+}
+
+.orcamento-actions,
+.orcamento-botoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.orcamento-resumo span {
+  margin-right: 20px;
+  font-size: 14px;
+  color: #777;
+}
+
+.orcamento-detalhes,
+.orcamento-detalhe {
+  display: none;
+  background: #f7f7f7;
+  border-left: 4px solid #a37a00;
+  padding: 15px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+.btn-detalhes {
+  background: #a37a00;   /* amarelo padrão do site */
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-detalhes:hover {
+  background: #8a6700;   /* amarelo um pouco mais escuro no hover */
+}
+
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .orcamento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .orcamento-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  #adicionar-colaborador form {
+    grid-template-columns: 1fr;
+  }
+
+  #adicionar-colaborador input[name="endereco"],
+  #adicionar-colaborador input[name="senha"],
+  #adicionar-colaborador h2 {
+    grid-column: auto;
+  }
+}
+
+/* ===== FORÇAR BOTÃO DETALHES NO AMARELO PADRÃO ===== */
+button.btn-detalhes,
+a.btn-detalhes,
+input.btn-detalhes,
+.orcamento-botoes .btn-detalhes,
+.orcamento-actions .btn-detalhes {
+  background-color: #a37a00 !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+button.btn-detalhes:hover,
+a.btn-detalhes:hover,
+input.btn-detalhes:hover,
+.orcamento-botoes .btn-detalhes:hover,
+.orcamento-actions .btn-detalhes:hover {
+  background-color: #8a6700 !important;
+}
+
+.form-botoes {
+  grid-column: span 3;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.btn-detalhes {
+  background: #a37a00;
+  color: #fff;
+}
+
+/* Campos da tela Conta a Pagar (mesmo estilo do colaborador) */
+#conta-pagar input,
+.form-conta input {
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.2s;
+}
+
+/* efeito ao clicar no campo */
+#conta-pagar input:focus,
+.form-conta input:focus {
+  border-color: #a37a00;
+  box-shadow: 0 0 4px rgba(163,122,0,0.3);
+}
+
+.form-conta {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.form-conta input {
+  min-width: 220px;
+}
+
+/* FORM CONTA A PAGAR - mesmo estilo do colaborador */
+.form-conta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.form-conta input {
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.2s;
+}
+
+/* efeito ao clicar */
+.form-conta input:focus {
+  border-color: #a37a00;
+  box-shadow: 0 0 4px rgba(163,122,0,0.3);
+}
+
+/* botão centralizado igual ao outro formulário */
+.form-conta .form-botoes {
+  grid-column: span 3;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== BUSCA CLIENTE (igual ao design dos inputs do sistema) ===== */
+.busca-cliente {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0 20px;
+}
+
+.busca-cliente input {
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  width: 320px;
+  transition: 0.2s;
+}
+
+.busca-cliente input:focus {
+  border-color: #a37a00;
+  box-shadow: 0 0 4px rgba(163, 122, 0, 0.3);
+}
+
+/* garante que o link "Limpar" pareça botão */
+.busca-cliente a.btn {
+  display: inline-block;
+  line-height: normal;
+}
+
+/* BOTÃO EDITAR */
+.btn-editar {
+  background-color: #1254ac !important;
+  color: #fff !important;
+}
+
+.btn-editar:hover {
+  background-color: #0e4590 !important; /* azul um pouco mais escuro */
+}
+
+
+/* ===== FORM EDITAR ORÇAMENTO (mesmo padrão do sistema) ===== */
+.form-conta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.form-conta input {
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-conta input:focus {
+  border-color: #a37a00;
+  box-shadow: 0 0 4px rgba(163, 122, 0, 0.3);
+}
+
+.textarea-full {
+  grid-column: 1 / -1;
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  min-height: 110px;
+  resize: vertical;
+  outline: none;
+  transition: 0.2s;
+}
+
+.textarea-full:focus {
+  border-color: #a37a00;
+  box-shadow: 0 0 4px rgba(163, 122, 0, 0.3);
+}
+
+.form-botoes {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* responsivo */
+@media (max-width: 768px) {
+  .form-conta {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-editar {
+  background-color: #1254ac !important;
+  color: #fff !important;
+}
+
+.btn-editar:hover {
+  background-color: #0e4590 !important;
+}
+
+

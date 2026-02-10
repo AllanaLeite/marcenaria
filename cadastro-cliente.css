@@ -1,0 +1,278 @@
+/* MENU */
+.menu {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 10px 20px;
+}
+
+.logo-menu img {
+  height: 50px;
+  margin-right: auto;
+  /* Mantém a logo colada à esquerda */
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  /* Centraliza os links */
+  flex: 1;
+  /* Faz a lista ocupar espaço suficiente para centralizar */
+  gap: 40px;
+  margin: 0;
+  padding: 20px 0;
+  position: relative;
+  left: -70px;
+  /* Move um pouco para a esquerda — ajuste esse valor */
+}
+
+.menu ul li a {
+  text-decoration: none;
+  color: black;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* LINHA DOURADA ANIMADA  */
+.menu ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #b8860b;
+  transition: width 0.3s ease;
+}
+
+.menu ul li a:hover {
+  color: #b8860b;
+}
+
+.menu ul li a:hover::after {
+  width: 100%;
+}
+
+/* reset simples */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* corpo da página ) */
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #000;
+  line-height: 1.4;
+}
+
+/* TOPO FIXO */
+.topo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  z-index: 1000;
+}
+
+.container-menu {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* logo no topo */
+.logo img {
+  height: 50px;
+  display: block;
+}
+
+/* menu */
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+.menu ul li a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 14px;
+  position: relative;
+  padding-bottom: 6px;
+}
+
+/* linha dourada animada */
+.menu ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: #a47c1d;
+  transition: width .25s ease;
+}
+
+.menu ul li a:hover {
+  color: #a47c1d;
+}
+
+.menu ul li a:hover::after {
+  width: 100%;
+}
+
+/* espaço para o conteúdo não ficar embaixo do topo fixo */
+.page-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 130px 20px 60px;
+  /* padding-top maior que altura do topo */
+}
+
+/* CARD DO CADASTRO (centralizado) */
+.cadastro-container {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.cadastro-container img {
+  width: 100px;
+  margin-bottom: 14px;
+}
+
+.cadastro-container h2 {
+  color: #a47c1d;
+  margin-bottom: 18px;
+  font-size: 22px;
+}
+
+.cadastro-container label {
+  display: block;
+  text-align: left;
+  margin: 10px 0 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+.cadastro-container input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+  outline: none;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+
+.cadastro-container input:focus {
+  border-color: #c9a85c;
+  box-shadow: 0 2px 10px rgba(164, 124, 29, 0.12);
+}
+
+/* BOTÃO DOURADO */
+.cadastro-container button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #a47c1d;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.cadastro-container button:hover {
+  background: #8a6818;
+}
+
+.cadastro-container p {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #333;
+}
+
+.cadastro-container a {
+  color: #a47c1d;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cadastro-container a:hover {
+  text-decoration: underline;
+}
+
+/* responsivo */
+@media (max-width:600px) {
+  .container-menu {
+    padding: 10px 14px;
+  }
+
+  .menu ul {
+    gap: 18px;
+  }
+
+  .page-content {
+    padding-top: 150px;
+  }
+
+  .cadastro-container {
+    margin: 0 12px;
+  }
+}
+
+/* TEXTO EXPLICATIVO (RECUPERAÇÃO DE SENHA) */
+.texto-ajuda {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+/* INPUT DE CÓDIGO */
+.codigo-input {
+  text-align: center;
+  font-size: 18px;
+  letter-spacing: 6px;
+  font-weight: bold;
+}
+
+/* BOTÃO SECUNDÁRIO (VOLTA) */
+.btn-secundario {
+  margin-top: 10px;
+  background: transparent;
+  border: 2px solid #a47c1d;
+  color: #a47c1d;
+}
+
+.btn-secundario:hover {
+  background: #a47c1d;
+  color: #fff;
+}

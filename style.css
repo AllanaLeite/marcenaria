@@ -1,0 +1,446 @@
+﻿/*##########################################################__INDEX SITE PRINCIPAL__##########################################################################*/
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: black;
+}
+
+
+/* TOPO GERAL */
+.topo {
+    background-color: white;
+    padding: 10px 30px;
+    border-bottom: 1px solid #ccc;
+}
+
+.container-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LOGO */
+.logo img {
+    height: 50px;
+}
+
+
+/* MENU */
+.menu {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 10px 20px;
+}
+
+.logo-menu img {
+    height: 50px;
+    margin-right: auto;
+    /* Mantém a logo colada à esquerda */
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    /* Centraliza os links */
+    flex: 1;
+    /* Faz a lista ocupar espaço suficiente para centralizar */
+    gap: 40px;
+    margin: 0;
+    padding: 20px 0;
+    position: relative;
+    left: -70px;
+    /* Move um pouco para a esquerda — ajuste esse valor */
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: black;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* LINHA DOURADA ANIMADA AO HOVER */
+.menu ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #b8860b;
+    /* dourado escuro */
+    transition: width 0.3s ease;
+}
+
+.menu ul li a:hover {
+    color: #b8860b;
+}
+
+.menu ul li a:hover::after {
+    width: 100%;
+}
+
+/* carrossel foto*/
+.carrossel-fotos-com-logo {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    /* ajuste conforme quiser */
+    overflow: hidden;
+}
+
+.carrossel-fotos {
+    display: flex;
+    width: 300%;
+    /* se 3 imagens, ajuste para o número de imagens * 100% */
+    animation: slide 70s infinite;
+    /* duração e infinito */
+    height: 100%;
+}
+
+.carrossel-fotos img {
+    width: 100vw;
+    /* ocupa toda a largura da viewport */
+    height: 100%;
+    object-fit: cover;
+}
+
+.logo-fixa {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    /* para ficar em cima das fotos */
+    pointer-events: none;
+    /* para não interferir em cliques */
+}
+
+.logo-fixa img {
+    max-height: 300px;
+    /* ajuste o tamanho da logo */
+    user-select: none;
+}
+
+/* animação simples para slide */
+@keyframes slide {
+    0% {
+        transform: translateX(0%);
+    }
+
+    33% {
+        transform: translateX(-100%);
+    }
+
+    66% {
+        transform: translateX(-200%);
+    }
+
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+
+/* CARROSSEL SIMPLES */
+#carrossel {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+}
+
+.frase {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+
+.projetos-reais {
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.projetos-reais h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.projetos-reais h2 span {
+    color: #000;
+    /* cor normal */
+}
+
+.projetos-reais h2 strong {
+    color: #b8860b;
+    /* dourado */
+}
+
+.projetos-reais p {
+    color: #555;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.galeria-projetos {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.projeto {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 0.1);
+    max-width: 320px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projeto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.projeto h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 15px;
+    color: #222;
+    margin: 0;
+}
+
+/* animação ao passar o mouse */
+.projeto:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgb(0 0 0 / 0.2);
+}
+
+.projeto:hover img {
+    transform: scale(1.1);
+}
+
+
+
+/* BOTÃO DE ORÇAMENTO */
+.orcamento-botao {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.botao-orcamento {
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: black;
+    color: white;
+    text-decoration: none;
+    border: 2px solid black;
+    border-radius: 6px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.botao-orcamento:hover {
+    background-color: white;
+    color: black;
+}
+
+
+/* COMENTÁRIOS */
+
+.comentarios {
+    background-color: #ffffff;
+    padding: 50px 20px;
+    text-align: center;
+    font-family: arial, sans-serif;
+    color: #000;
+}
+
+.comentarios h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* Ajuste principal */
+.carrossel-comentarios {
+    display: flex;
+    flex-wrap: wrap;
+    /* quebra para próxima linha em telas menores */
+    justify-content: center;
+    /* centraliza os comentários */
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+.comentario {
+    flex: 0 0 300px;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    min-height: 320px;
+    text-align: center;
+}
+
+.comentario img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #000;
+    margin-bottom: 10px;
+}
+
+.comentario h3 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+    color: #000;
+}
+
+.estrelas {
+    margin-right: 2px;
+    color: #b8860b;
+    /* dourado escuro do menu */
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.comentario p {
+    font-size: 15px;
+    color: #333;
+}
+
+
+
+/* REDES SOCIAIS */
+.redes-sociais {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px 0 10px;
+    background-color: #ffffff;
+}
+
+.redes-sociais img {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.3s;
+}
+
+.redes-sociais img:hover {
+    transform: scale(1.1);
+}
+
+
+/* RODAPÉ */
+.rodape {
+    background-color: #000;
+    color: #fff;
+    padding: 10px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.rodape-conteudo {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 5px 20px;
+}
+
+.logo-rodape {
+    height: 35px;
+    margin-right: 15px;
+}
+
+.rodape p {
+    margin: 5px 10px;
+    white-space: nowrap;
+}
+
+.whatsapp-float{
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 62px;
+  height: 62px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  z-index: 9999;
+  transition: transform .15s ease, filter .15s ease;
+  text-decoration: none;
+}
+
+.whatsapp-float:hover{
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+.whatsapp-float svg{
+  width: 34px;
+  height: 34px;
+  fill: #fff;
+}
+
+.mapa-localizacao {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.mapa-localizacao h2 {
+  color: #d4a33a;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.mapa-localizacao p {
+  margin-bottom: 40px;
+  font-size: 18px;
+}
+
+.mapa {
+  display: flex;
+  justify-content: center;
+}
+
+.mapa iframe {
+  width: 90%;
+  max-width: 1300px;
+  height: 500px;
+  border: none;
+  border-radius: 12px;
+}
+
+
