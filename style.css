@@ -105,7 +105,7 @@ body {
     display: flex;
     width: 300%;
     /* se 3 imagens, ajuste para o número de imagens * 100% */
-    animation: slide 70s infinite;
+    animation: slide 180s infinite; /*velocidade do slidee*/
     /* duração e infinito */
     height: 100%;
 }

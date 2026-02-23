@@ -668,3 +668,13 @@ input.btn-detalhes:hover,
 }
 
 
+.btn{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:6px;
+  background:#8a6a12;
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+}
+.btn:hover{ opacity:.9; }

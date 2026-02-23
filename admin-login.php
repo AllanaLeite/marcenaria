@@ -25,7 +25,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             $colaborador = mysqli_fetch_assoc($resultado);
 
-            if (password_verify($senha, $colaborador["senha"])) {
+            $senhaBanco = $colaborador["senha"];
+$ok = false;
+
+// senha moderna (password_hash)
+if (password_verify($senha, $senhaBanco)) {
+  $ok = true;
+}
+
+// compatibilidade (caso alguém tenha sido salvo com md5 no passado)
+if ($senhaBanco === md5($senha)) {
+  $ok = true;
+}
+
+if ($ok) {
+
 
                 $_SESSION["id_colaborador"] = $colaborador["id_colaborador"];
                 $_SESSION["nome_colaborador"] = $colaborador["nome"];

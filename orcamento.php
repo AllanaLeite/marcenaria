@@ -190,9 +190,7 @@ $nomeTopo = $_SESSION["nome_cliente"] ?? $cli["nome"];
     <label>Restrições:</label><br>
     <textarea name="restricoes"></textarea><br><br>
 
-    <label>Prazo desejado:</label><br>
-    <input type="date" name="prazo_entrega"><br><br>
-
+  
     <button type="submit">Enviar orçamento</button>
   </form>
 </section>
